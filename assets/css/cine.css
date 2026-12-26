@@ -1,0 +1,58 @@
+/* HOLOVA — version « cinéma » : mêmes textes, mise en scène pilotée par le défilement. */
+.cine{background:#07090B}
+.cine main{background:#07090B}
+
+/* Ouverture épinglée : la scène 3D occupe l'écran, le défilement la fait avancer */
+.cx-pin{position:relative;height:320vh;background:#07090B}
+.cx-pin>.hx{position:sticky;top:0;height:100vh;height:100svh;min-height:0;overflow:hidden;background:transparent;padding:0}
+.cine .hx-in{min-height:0;height:100%;max-width:none;padding:calc(var(--hdr) + 24px) var(--pad) clamp(28px,5vh,56px);justify-content:flex-end}
+.cine .hx-in .cn{display:none}
+.cine .hx-form{display:none}
+#cx3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cx-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 48%,transparent 40%,rgba(4,5,6,.85) 100%)}
+.cine .sig{position:absolute;left:0;right:0;top:50%;text-align:center;transform:translateY(-50%) scale(var(--ss,1));transform-origin:50% 50%;opacity:var(--so,1);font-size:clamp(44px,12vw,200px);will-change:transform,opacity;z-index:3;pointer-events:none}
+.cine .sig .ln{white-space:nowrap}
+.cine .hx-b{position:relative;z-index:3;max-width:min(560px,100%);margin:0;opacity:var(--bo,0);transform:translateY(calc((1 - var(--bo,0))*24px));will-change:opacity,transform}
+.cine .hx-t,.cine .lgd{opacity:1!important;transform:none!important;transition:none}
+.cx-step{position:absolute;right:var(--pad);bottom:clamp(28px,5vh,56px);z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font:500 11px Inter;letter-spacing:.06em;color:var(--acier)}
+.cx-step b{display:block;width:120px;height:1px;background:#2A2F33;position:relative;overflow:hidden}
+.cx-step b::after{content:"";position:absolute;inset:0;background:var(--brume);transform:scaleX(var(--pp,0));transform-origin:left}
+@media (max-width:760px){.cx-pin{height:220vh}.cx-step{display:none}.cine .hx-b{max-width:none}}
+/* téléphone : le texte d'ouverture vient après la scène, dans le flux */
+.cx-after{position:relative;z-index:4;margin-top:-30svh;padding:0 var(--pad) clamp(48px,8vh,72px)}
+@media (max-width:760px){.cine .cx-vig{display:none}}
+.cine .cx-after .hx-b{opacity:1;transform:none}
+
+/* Chapitres : chaque section s'ouvre comme un plan, de la carte au plein écran */
+.cine main>section.s,.cine main>.s{transform:scale(var(--sc,1));transform-origin:50% 0;will-change:transform}
+.cine .s>.wrap{transform:translateY(var(--wy,0));will-change:transform}
+
+/* Titres : les mots s'allument au rythme du défilement */
+.cine .tt .w>span{transform:none!important;transition:none!important;opacity:var(--o,.14)}
+.cine .tt{font-size:clamp(38px,5.6vw,92px);max-width:16ch}
+.cine .po .tt .w>span{opacity:1}
+
+/* Ouvertures des pages intérieures : le titre recule quand on avance */
+.cine .po-in{transform:scale(var(--ps,1));opacity:var(--po,1);transform-origin:50% 0;will-change:transform,opacity}
+
+/* Schémas : légère profondeur */
+.cine .jxf,.cine .stp,.cine .ext,.cine .cmdf,.cine .lic{transform:translateY(var(--py,0));will-change:transform}
+
+/* Rideau entre les pages */
+.cx-cur{position:fixed;inset:0;z-index:200;background:#07090B;transform:translateY(100%);pointer-events:none}
+.cx-cur.in{transform:translateY(0);transition:transform .55s cubic-bezier(.76,0,.24,1)}
+.cx-cur.out{transform:translateY(-100%);transition:transform .7s cubic-bezier(.76,0,.24,1)}
+.cine.leaving main,.cine.leaving .fo{opacity:1}
+
+/* Curseur (souris uniquement) */
+.cx-cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(201,208,213,.55);border-radius:50%;pointer-events:none;z-index:150;mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s;will-change:transform}
+.cx-cursor.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(242,244,245,.9);border-color:transparent}
+@media (hover:none),(pointer:coarse){.cx-cursor{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+.cx-pin{height:auto}.cx-pin>.hx{position:relative;height:100svh}
+.cine .sig{transform:translateY(-50%);opacity:.18}.cine .hx-b{opacity:1;transform:none}
+.cine main>.s{transform:none}.cine .tt .w>span{opacity:1}.cx-cursor{display:none}}
+.cx-after .lead{font-size:clamp(18px,1.45vw,21px);line-height:1.5;color:#D6DBDE}
+.cx-after .comp{margin-top:14px;font-size:15.5px;color:var(--acier);max-width:52ch}
+.cx-after .hx-b{display:flex;flex-direction:column;gap:32px;margin:0}
