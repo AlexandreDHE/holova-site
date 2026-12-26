@@ -29,13 +29,21 @@
 
 /* Titres : les mots s'allument au rythme du défilement */
 .cine .tt .w>span{transform:none!important;transition:none!important;opacity:var(--o,.14)}
-/* ordinateur : titre, texte et schéma tiennent ensemble dans l'écran, même sur un portable */
+/* ordinateur et tablette : chaque partie se lit dans l'écran. Les tailles suivent la plus petite des deux
+   dimensions de la fenêtre (largeur ou hauteur) : un portable large mais peu haut garde titres et textes proportionnés. */
 @media (min-width:761px){
-.cine .s{padding:clamp(56px,10vh,150px) 0}
-.cine .tt{font-size:clamp(30px,min(4.2vw,8.2vh),66px)}
-.cine .tt.big{font-size:clamp(36px,min(6vw,11vh),104px)}
-.cine main figure svg{max-height:min(58vh,620px);width:auto;max-width:100%;margin-inline:auto;display:block}
-.cine .jxf{margin-top:clamp(32px,6vh,96px)}}
+.cine{--fz:clamp(14.5px,min(1.25vw,2.75vh),19px)}
+.cine .s{padding:clamp(40px,8vh,140px) 0}
+.cine .tt{font-size:clamp(26px,min(4.2vw,6.6vh),66px)}
+.cine .tt.big{font-size:clamp(32px,min(6vw,10vh),104px)}
+.cine .tt.wide{font-size:clamp(28px,min(5vw,8vh),84px)}
+.cine .cols p,.cine .txt p,.cine .txt li,.cine .fa-b p,.cine .fd-bio,.cine .po-t p{font-size:var(--fz)}
+.cine .cols p,.cine .txt p,.cine .txt li{line-height:1.55}
+.cine main figure svg{max-height:min(56vh,620px);width:auto;max-width:100%;margin-inline:auto;display:block}
+.cine .jxf{margin-top:clamp(28px,5vh,96px)}
+.cine .cols{margin-top:clamp(20px,4.5vh,64px)}
+.cine .s .sx{margin-bottom:clamp(16px,4vh,48px)}
+.cine .s{padding-top:clamp(28px,6vh,140px)}}
 .cine .po .tt .w>span{opacity:1}
 
 /* Ouvertures des pages intérieures : le titre recule quand on avance */
