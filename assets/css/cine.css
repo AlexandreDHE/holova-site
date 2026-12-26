@@ -59,8 +59,8 @@
 .cine.leaving main,.cine.leaving .fo{opacity:1}
 
 /* Curseur (souris uniquement) */
-.cx-cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(201,208,213,.55);border-radius:50%;pointer-events:none;z-index:150;mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s;will-change:transform}
-.cx-cursor.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(242,244,245,.9);border-color:transparent}
+.cx-cursor{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border:1px solid rgba(201,208,213,.6);border-radius:50%;pointer-events:none;z-index:150;mix-blend-mode:difference;transition:width .25s,height .25s,margin .25s,border-color .25s;will-change:transform}
+.cx-cursor.big{width:30px;height:30px;margin:-15px 0 0 -15px;border-color:rgba(242,244,245,.9)}
 @media (hover:none),(pointer:coarse){.cx-cursor{display:none}}
 
 @media (prefers-reduced-motion:reduce){
